@@ -54,7 +54,7 @@ class TestMain():
         not_found = page.get_by_text("We couldn’t recognize that address. Try another search.")
         not_found.wait_for(state="visible")
         assert not_found.is_visible(), "Not found message is not visible"
-fafafffaffffffffffffffffffffffffffffffff
+
 
 
 
