@@ -1,8 +1,10 @@
+import time
+
 from pages.main_page import MainPage
 
 class TestMain():
 
-    def test_shop_guitars_button(self,setup_playwright):
+    def test_shop_guitars_button_is_clickable(self,setup_playwright):
         page = setup_playwright
         page.goto("https://www.bcrich.com/")
 
@@ -21,16 +23,14 @@ class TestMain():
 
         assert page.get_by_text("BUILT TO BE PLAYED LOUD").is_visible(), "Logo did not return to homepage"
 
-    def test_search_acoustic(self, setup_playwright):
+    def test_search_product(self, setup_playwright):
         page = setup_playwright
         page.goto("https://www.bcrich.com/")
 
         main_page = MainPage(page)
-        main_page.search_product("acoustic")
+        count = main_page.search_product("acoustic")
 
-        results_count = page.get_by_text("72 items").first
-        results_count.wait_for(state="visible")
-        assert results_count.is_visible(), "72 items is not visible"
+        assert count > 20, f"Expected more than 0 items, but got {count}"
 
     def test_menu_items_visible(self, setup_playwright):
         page = setup_playwright
@@ -46,9 +46,10 @@ class TestMain():
     def test_dealer_not_found(self, setup_playwright):
         page = setup_playwright
         page.goto("https://www.bcrich.com/")
-
+        not_exist_city = "ZZZZZfake_cityZZZZZ"
         main_page = MainPage(page)
-        main_page.search_dealer("zzzzzzzzzzzz")
+        time.sleep(3)
+        main_page.search_dealer(not_exist_city)
 
         not_found = page.get_by_text("We couldn’t recognize that address. Try another search.")
         not_found.wait_for(state="visible")

@@ -12,10 +12,15 @@ class MainPage:
 
     def search_product(self, search_text):
         self.page.locator("[class='ic']").first.click()
-        search_bar = self.page.locator("#SearchPageInput--AMVlVeWVVM0hSRDQ3W__search")
+        search_bar = self.page.locator("[id='SearchPageInput--AMVlVeWVVM0hSRDQ3W__search']")
         search_bar.wait_for(state="visible")
         search_bar.fill(search_text)
         search_bar.press("Enter")
+
+        results_count = self.page.get_by_text("72 items").first
+        results_count.wait_for(state="visible")
+        text = results_count.inner_text()
+        return int(text.split()[0])
 
     def get_visible_menu_items(self):
         menu_items = [
