@@ -1,12 +1,13 @@
 import time
 
+from globals import URL
 from pages.main_page import MainPage
 
 class TestMain():
 
     def test_shop_guitars_button_is_clickable(self,setup_playwright):
         page = setup_playwright
-        page.goto("https://www.bcrich.com/")
+        page.goto(URL)
 
         main_page = MainPage(page)
         main_page.click_shop_guitars()
@@ -15,7 +16,7 @@ class TestMain():
 
     def test_logo_takes_to_homepage(self, setup_playwright):
         page = setup_playwright
-        page.goto("https://www.bcrich.com/")
+        page.goto(URL)
 
         main_page = MainPage(page)
         main_page.click_shop_guitars()
@@ -25,7 +26,7 @@ class TestMain():
 
     def test_search_product(self, setup_playwright):
         page = setup_playwright
-        page.goto("https://www.bcrich.com/")
+        page.goto(URL)
 
         main_page = MainPage(page)
         count = main_page.search_product("acoustic")
@@ -34,7 +35,7 @@ class TestMain():
 
     def test_menu_items_visible(self, setup_playwright):
         page = setup_playwright
-        page.goto("https://www.bcrich.com/")
+        page.goto(URL)
 
         main_page = MainPage(page)
         visible_items = main_page.get_visible_menu_items()
@@ -45,7 +46,7 @@ class TestMain():
 
     def test_dealer_not_found(self, setup_playwright):
         page = setup_playwright
-        page.goto("https://www.bcrich.com/")
+        page.goto(URL)
         not_exist_city = "ZZZZZfake_cityZZZZZ"
         main_page = MainPage(page)
         time.sleep(3)
