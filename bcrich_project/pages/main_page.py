@@ -45,8 +45,8 @@ class MainPage:
     def search_dealer(self, place):
         self.page.locator("a.nav-top-link", has_text="Dealers").first.click()
 
-        search_bar = self.page.locator("[id='stockists-map-search-AVVpFQ1FpSmZLbnVUZ__stockist_maps_stockists_map_C8H8a8']")
+        search_bar = self.page.locator("[id^='stockists-map-search']")
         search_bar.wait_for(state="visible")
+        search_bar.click()
         search_bar.fill(place)
-
-        self.page.locator("[class='stockists-map__search-icon']").click()
+        self.page.locator(".stockists-map__search-icon").locator("..").click()

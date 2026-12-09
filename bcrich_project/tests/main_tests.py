@@ -17,6 +17,7 @@ class TestMain():
     def test_logo_takes_to_homepage(self, setup_playwright):
         page = setup_playwright
         page.goto(URL)
+        time.sleep(3)
 
         main_page = MainPage(page)
         main_page.click_shop_guitars()
@@ -46,13 +47,12 @@ class TestMain():
 
     def test_dealer_not_found(self, setup_playwright):
         page = setup_playwright
-        page.goto(URL)
+        page.goto(URL, wait_until="domcontentloaded")
         not_exist_city = "ZZZZZfake_cityZZZZZ"
         main_page = MainPage(page)
-        time.sleep(3)
         main_page.search_dealer(not_exist_city)
 
-        not_found = page.get_by_text("We couldn’t recognize that address. Try another search.")
+        not_found = page.get_by_text("recognize that address").first
         not_found.wait_for(state="visible")
         assert not_found.is_visible(), "Not found message is not visible"
 
